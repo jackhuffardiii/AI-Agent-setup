@@ -48,3 +48,31 @@ test('asks the clarifying question, then replaces the draft with the rewrite', a
   expect(prompts[1]).toContain('A: Pitching')
   await ui.unmount()
 })
+
+test('bad JSON from the model shows "failed" and leaves the draft alone', async ($, on) => {
+  let markToast = (_: string) => {}
+  const toast = new Promise<string>(resolve => (markToast = resolve))
+  let filled = false
+
+  on('clock.after', () => ({ value: undefined }))
+  on('prompt.read', () => ({ value: { text: 'make a chart', cursor: 0 } }))
+  on('model.fork', () => {
+    const usage = { input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 }
+    return { value: { isAnswered: true as const, text: '{"questions": oops}', usage } }
+  })
+  on('prompt.fill', () => {
+    filled = true
+    return { isFilled: true }
+  })
+  on('ui.toast', (_, e) => {
+    markToast(e.text)
+    return { value: undefined }
+  })
+
+  const ui = await $.ui.mount(BAND)
+  await ui.press({ key: 'improve' })
+
+  expect(await toast).toBe('Improve Prompt failed')
+  expect(filled).toBe(false)
+  await ui.unmount()
+})

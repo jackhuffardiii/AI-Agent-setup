@@ -32,7 +32,7 @@ async function askModel($: EngineInterface, prompt: string) {
   const forked = await $.model.fork({ prompt, effort: 'low' })
   if (forked.isAnswered) return forked.text
   if (forked.reason !== 'nothing-to-fork') return undefined
-  const fresh = await $.model.complete({ model: 'sonnet', prompt, maxTokens: 2048 })
+  const fresh = await $.model.complete({ model: 'sonnet', prompt, maxTokens: 2048, effort: 'low' })
   return fresh.isAnswered ? fresh.text : undefined
 }
 
@@ -46,11 +46,16 @@ async function improve($: EngineInterface) {
     $.ui.status('Improving prompt: reading it…')
     const raw = await askModel($, QUESTIONS_PROMPT(draft))
     const json = raw?.match(/\{[\s\S]*\}/)?.[0]
-    const questions: Question[] = json ? JSON.parse(json).questions ?? [] : []
+    const parsed: Question[] = json ? JSON.parse(json).questions ?? [] : []
+    // The question dialog needs a question and 2-4 options; drop anything else.
+    const questions = parsed.filter(q => typeof q?.question === 'string' && q.options?.length >= 2)
 
     const answers: string[] = []
     for (const q of questions.slice(0, 3)) {
-      const answer = await $.ui.ask(q.question, { header: q.header.slice(0, 12), options: q.options.slice(0, 4) })
+      const answer = await $.ui
+        .ask(q.question, { header: (q.header ?? 'Question').slice(0, 12), options: q.options.slice(0, 4) })
+        .catch(() => undefined) // dismissed dialog
+      if (answer === undefined) return $.ui.toast('Improve Prompt cancelled')
       answers.push(`Q: ${q.question}\nA: ${answer}`)
     }
 
@@ -58,11 +63,14 @@ async function improve($: EngineInterface) {
     const rewritten = await askModel($, REWRITE_PROMPT(draft, answers.join('\n\n')))
     if (!rewritten) return $.ui.toast('Could not rewrite the prompt')
 
+    // Don't clobber text typed while we were working.
+    if ((await $.prompt.read()).text !== draft) return $.ui.toast('Draft changed while improving; left it alone')
+
     await $.prompt.fill({ text: rewritten.trim(), mode: 'replace' })
     $.ui.toast('Prompt improved. Review it, then send.')
-  } catch {
-    // A dismissed question dialog rejects: treat it as cancel and leave the draft alone.
-    $.ui.toast('Improve Prompt cancelled')
+  } catch (err) {
+    $.ui.toast('Improve Prompt failed')
+    $.ui.log(`improve-prompt: ${err}`, { to: 'debug' })
   } finally {
     isBusy = false
     $.ui.status(undefined)
