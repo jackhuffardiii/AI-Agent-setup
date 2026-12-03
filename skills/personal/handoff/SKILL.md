@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Hand the current session off to a fresh one, or pick up from a previous handoff. Use when Jack says "handoff", "hand this off", "wrap up", "fresh session", "start clean", "context is getting long", "save where we are", or at the start of a session when he says "pick up from the handoff", "continue from HANDOFF.md", "where did we leave off". Also suggest it yourself when a session has run long (many turns, big outputs, or past ~300k tokens; the auto-handoff mod also triggers this at 300k) and the next chunk of work is separable.
+description: Hand the current session off to a fresh one, or pick up from a previous handoff. Use when Jack says "handoff", "hand this off", "wrap up", "fresh session", "start clean", "context is getting long", "save where we are", or at the start of a session when he says "pick up from the handoff", "continue from HANDOFF.md", "where did we leave off". Also suggest it yourself when a session has run long (many turns, big outputs, or past ~395k tokens; the auto-handoff mod also triggers this at 395k) and the next chunk of work is separable.
 ---
 
 # Handoff

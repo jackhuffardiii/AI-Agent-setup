@@ -8,7 +8,7 @@
     {
       "name": "auto-handoff",
       "source": "./mods/auto-handoff",
-      "description": "At 300k context tokens, runs the handoff skill once the current turn ends."
+      "description": "At 395k context tokens, runs the handoff skill once the current turn ends."
     },
     {
       "name": "improve-prompt",

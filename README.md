@@ -15,7 +15,7 @@ skills/community/      Open-source skills I use, with their licenses
 
 ## Auto-handoff
 
-Long sessions get more expensive every turn, because each turn re-reads the whole history. When a session reaches 300k context tokens, this mod shows a toast, lets the current turn finish, and then has Claude run the `handoff` skill. That writes `HANDOFF.md`, records what went wrong in project memory, and gives you a kickoff prompt for a fresh session.
+Long sessions get more expensive every turn, because each turn re-reads the whole history. When a session reaches 395k context tokens, this mod shows a toast, lets the current turn finish, and then has Claude run the `handoff` skill. That writes `HANDOFF.md`, records what went wrong in project memory, and gives you a kickoff prompt for a fresh session.
 
 It fires once per session and re-arms if `/clear` or `/compact` drops the context below 150k. Both values are constants at the top of [`hooks/register.ts`](mods/auto-handoff/hooks/register.ts).
 

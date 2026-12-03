@@ -140,7 +140,7 @@ Long sessions get expensive and start to drift, so I keep the project's memory i
 | `HANDOFF.md` | Current state, decisions not to relitigate, what was ruled out, and next steps |
 | `CLAUDE.md` or `MEMORY.md` | Known traps and project rules |
 
-The [auto-handoff mod](mods/auto-handoff) triggers `handoff` at 300k tokens, and a fresh session picks up from there.
+The [auto-handoff mod](mods/auto-handoff) triggers `handoff` at 395k tokens, and a fresh session picks up from there.
 
 ## Rules that always apply
 
