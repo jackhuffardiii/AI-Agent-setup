@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
-export const THRESHOLD = 300_000
+export const THRESHOLD = 395_000
 // After /clear or /compact drops the window below this, the trigger re-arms.
 export const REARM = 150_000
 

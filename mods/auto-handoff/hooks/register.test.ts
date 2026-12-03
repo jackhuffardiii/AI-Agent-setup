@@ -6,7 +6,7 @@ const measure = (tokens: number) => ({
   changed: ['context' as const],
 })
 
-test('fires once at 300k, stays quiet above it, re-arms after the window drops', async ($, on) => {
+test('fires once at 395k, stays quiet above it, re-arms after the window drops', async ($, on) => {
   const prompts: string[] = []
   const toasts: string[] = []
   on('session.measure', (_$, e) => ({ changed: e.changed }))
@@ -19,24 +19,24 @@ test('fires once at 300k, stays quiet above it, re-arms after the window drops',
   })
   const settle = () => new Promise(r => setTimeout(r, 0))
 
-  await $.session.measure(measure(250_000))
+  await $.session.measure(measure(350_000))
   await settle()
   expect(prompts.length).toBe(0)
 
-  await $.session.measure(measure(305_000))
+  await $.session.measure(measure(400_000))
   await settle()
   expect(prompts.length).toBe(1)
   expect(prompts[0]).toContain('handoff skill')
-  expect(prompts[0]).toContain('305k')
+  expect(prompts[0]).toContain('400k')
   expect(toasts.length).toBe(1)
 
-  await $.session.measure(measure(400_000))
+  await $.session.measure(measure(450_000))
   await settle()
   expect(prompts.length).toBe(1)
 
   // /clear: window drops, trigger re-arms
   await $.session.measure(measure(40_000))
-  await $.session.measure(measure(310_000))
+  await $.session.measure(measure(410_000))
   await settle()
   expect(prompts.length).toBe(2)
 })
