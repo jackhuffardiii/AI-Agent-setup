@@ -54,6 +54,7 @@ These are written for my own workflow, so they refer to me by name. Change those
 | --- | --- | --- | --- |
 | [ponytail](skills/community/ponytail) (3) | Pushes toward the simplest code that works, plus over-engineering audits | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
 | [fable-advisor](skills/community/fable-advisor) (1) | Routes work between model tiers to control cost | [DannyMac180/fable-advisor](https://github.com/DannyMac180/fable-advisor) | MIT |
+| [icm-architect](skills/community/icm-architect) (1) | Designs or restructures a folder, repo, or vault so the folder structure routes the agent | [RinDig/icm-architect](https://github.com/RinDig/icm-architect) | MIT |
 
 These are snapshots of only the skills I use, so the source repos have the full sets and any updates.
 
