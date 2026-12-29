@@ -43,6 +43,7 @@ To use any skill, copy its folder into `~/.claude/skills/`.
 | [model-audit](skills/personal/model-audit) | Audits a model against a fixed checklist: leakage, splits, CV, calibration, drift, sample size |
 | [brainstorm](skills/personal/brainstorm) | Explores directions, recommends one, and hands a brief to `project-intake` |
 | [project-intake](skills/personal/project-intake) | Interviews me and gets a written spec approved before any code, or grills a plan or draft I already have |
+| [four-geniuses](skills/personal/four-geniuses) | Pressure-tests a decision or claim four ways: question it, weigh it, work backwards from failure, and look for evidence against it |
 | [slide-craft](skills/personal/slide-craft) | Rules for decks: one idea per slide, headline titles, low cognitive load |
 | [sports-mle-workflow](skills/personal/sports-mle-workflow) | Builds sports models as repeatable pipelines, from the decision through in-season refreshes. Adapted from [ECC](https://github.com/affaan-m/ECC) (MIT) |
 
